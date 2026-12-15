@@ -2,7 +2,7 @@
 
 An Android app for a person whose speech strangers find hard to understand, built for a young Hebrew speaker with Down
 syndrome. Speech recognition runs **on the phone**, with a model fine-tuned to that one person's voice (see
-[atypical-speech-asr](../atypical-speech-asr)). No audio leaves the phone for recognition.
+[atypical-speech-asr](https://github.com/akiva-skolnik/atypical-speech-asr)). No audio leaves the phone for recognition.
 
 What it does:
 - **Talk screen** (the launcher icon): hold the big 🎤 and speak. The words appear huge for the other person and are read
@@ -34,7 +34,7 @@ The UI is Hebrew and written for one user. Expect to adapt texts and choices for
 
 The app needs a NeMo TDT transducer exported for sherpa-onnx (`encoder.int8.onnx`, `decoder.int8.onnx`,
 `joiner.int8.onnx`, `tokens.txt`); see `tools/export_sherpa_onnx.py` in
-[atypical-speech-asr](../atypical-speech-asr).
+[atypical-speech-asr](https://github.com/akiva-skolnik/atypical-speech-asr).
 - **Where it goes:** copy the four files into `Android/data/<APP_ID>/files/model/` on the phone (USB file transfer works).
 - **Speed:** on a 2018 phone (Galaxy S9+, 4 threads) a 5 s utterance takes about 1 s. The int8 model gave the same
   accuracy as the GPU model.
