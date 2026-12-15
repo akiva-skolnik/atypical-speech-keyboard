@@ -40,7 +40,6 @@ The app needs a NeMo TDT transducer exported for sherpa-onnx (`encoder.int8.onnx
   accuracy as the GPU model.
 - **Memory:** the app frees the model (~1 GB) after 15 minutes without use.
 
-**A personal model is personal data.** It is trained on one person's voice: don't publish it.
 
 ## Setup on the phone
 
