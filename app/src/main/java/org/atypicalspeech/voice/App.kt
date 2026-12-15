@@ -8,6 +8,8 @@ class App : Application() {
         super.onCreate()
         Engines.init(this)
         org.atypicalspeech.voice.whatsapp.WaLog.init(this)
-        org.atypicalspeech.voice.whatsapp.A11yGuard.ensure(this)  // after a force-stop, opening the app turns it back on
+        // After a force-stop (or an update that renamed a component), opening the app turns these back on.
+        org.atypicalspeech.voice.whatsapp.A11yGuard.ensure(this)
+        org.atypicalspeech.voice.core.KeyboardSwitcher.ensureEnabled(this)
     }
 }

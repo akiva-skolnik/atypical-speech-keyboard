@@ -31,12 +31,19 @@ object A11yGuard {
 
     fun ensure(context: Context) {
         if (context.checkSelfPermission("android.permission.WRITE_SECURE_SETTINGS") != PackageManager.PERMISSION_GRANTED) return
-        val me = "${context.packageName}/${WaAccessibility::class.java.name}"
+        val me = android.content.ComponentName(context.packageName, WaAccessibility::class.java.name)
         val r = context.contentResolver
         runCatching {
             val cur = Settings.Secure.getString(r, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES).orEmpty()
-            if (cur.split(':').none { it.equals(me, true) || it.equals("${context.packageName}/.whatsapp.WaAccessibility", true) }) {
-                Settings.Secure.putString(r, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, if (cur.isBlank()) me else "$cur:$me")
+                .split(':').filter { it.isNotBlank() }
+            // Entries of this app that point to a class that no longer exists (renamed in an update) are dropped.
+            val kept = cur.filter { e ->
+                val c = android.content.ComponentName.unflattenFromString(e)
+                c == null || c.packageName != context.packageName || c == me
+            }
+            if (kept.none { android.content.ComponentName.unflattenFromString(it) == me } || kept != cur) {
+                val list = kept.filter { android.content.ComponentName.unflattenFromString(it) != me } + me.flattenToShortString()
+                Settings.Secure.putString(r, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES, list.joinToString(":"))
                 Settings.Secure.putInt(r, Settings.Secure.ACCESSIBILITY_ENABLED, 1)
                 WaLog.event("a11y_reenabled")
             }
