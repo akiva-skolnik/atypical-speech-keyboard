@@ -32,7 +32,7 @@ import java.io.File
  * Notices every new WhatsApp voice note, decides whether the phone's owner just recorded it, transcribes hers on the phone, hands
  * the text to [WaAccessibility] to post in the chat she recorded it in, and logs to files/whatsapp/log.jsonl.
  *
- * "Hers?": WhatsApp writes the finished note into the folder in one piece (tested Dec 9), so the file itself doesn't tell.
+ * "Hers?": WhatsApp writes the finished note into the folder in one piece, so the file itself doesn't tell.
  * Instead Android's recording callback tells us when another app used the microphone. A note is hers if a recording
  * (not ours) ended shortly before the file appeared and lasted about as long as the note. Received notes come with no
  * recording.
@@ -41,7 +41,7 @@ class VoiceNoteWatcher : Service() {
     companion object {
         const val ROOT = "/sdcard/Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Voice Notes"
         const val LEGACY_ROOT = "/sdcard/WhatsApp/Media/WhatsApp Voice Notes"
-        // Recording end -> file appears. Offline notes are only written when they're sent (29 s in the Dec 9 test).
+        // Recording end -> file appears. Offline notes are only written when they're sent (e.g. 30 s later).
         private const val MATCH_WINDOW_MS = 10 * 60_000L
         /** Another app (WhatsApp) is using the microphone right now. */
         @Volatile var othersRecording = false
@@ -81,7 +81,7 @@ class VoiceNoteWatcher : Service() {
         A11yGuard.ensure(this)
         A11yGuard.watch(this)
         scope.launch { while (true) { delay(60_000); Engines.releaseIfIdle(15 * 60_000L) } }
-        // Right after the process starts, external storage can list as empty (Android 10, seen Dec 10): the week folder
+        // Right after the process starts, external storage can list as empty (Android 10): the week folder
         // wasn't watched and notes were missed. Rescan often at first, then every minute, and pick up any note that
         // appeared since we started without an event.
         scope.launch {
@@ -158,7 +158,7 @@ class VoiceNoteWatcher : Service() {
             val durMs = runCatching {
                 MediaMetadataRetriever().run { setDataSource(f.path); extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)!!.toLong().also { release() } }
             }.getOrDefault(-1L)
-            // Her recordings matched the note within 0.1 s (Dec 9). Each recording can match only one note, so a note
+            // Her recordings matched the note within 0.1 s. Each recording can match only one note, so a note
             // received right after hers can't reuse it.
             val rec = synchronized(recordings) {
                 recordings.lastOrNull { r ->
@@ -186,7 +186,7 @@ class VoiceNoteWatcher : Service() {
                 }.onFailure { row.put("error", it.toString()) }
             }
             write(row)
-            // Our guess (recording length) misses a few of hers (Dec 11–14: 6 of ~150). The bridge knows WhatsApp's own
+            // Our guess (recording length) misses a few of hers. The bridge knows WhatsApp's own
             // "sent by me" flag, so ask it about every note we judged not hers.
             if (!hers && Bridge.enabled && durMs > 0) launch(Dispatchers.IO) {
                 val sha = runCatching { Bridge.sha256(f) }.getOrNull() ?: return@launch

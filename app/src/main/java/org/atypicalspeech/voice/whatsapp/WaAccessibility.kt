@@ -225,7 +225,7 @@ class WaAccessibility : AccessibilityService() {
     /** Text of the text messages on screen (hers and others', including posted transcripts), oldest first. */
     private fun messages(root: AccessibilityNodeInfo): List<String> =
         root.findAccessibilityNodeInfosByViewId(ID + "message_text").mapNotNull { m ->
-            m.text?.toString()?.trim()?.trim('‏', '‎')?.removePrefix("📝")?.trim()?.takeIf { it.isNotEmpty() }
+            m.text?.toString()?.trim()?.trim('\u200f', '\u200e')?.removePrefix("📝")?.trim()?.takeIf { it.isNotEmpty() }
         }
 
     // ---- helpers ----
@@ -235,7 +235,7 @@ class WaAccessibility : AccessibilityService() {
 
     private fun findByDesc(root: AccessibilityNodeInfo, descs: List<String>): AccessibilityNodeInfo? {
         for (d in descs) root.findAccessibilityNodeInfosByText(d).firstOrNull {
-            it.isClickable && it.contentDescription?.toString()?.trim('‏', ' ') == d
+            it.isClickable && it.contentDescription?.toString()?.trim('\u200f', ' ') == d
         }?.let { return it }
         return null
     }

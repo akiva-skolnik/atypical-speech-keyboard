@@ -431,7 +431,7 @@ class TalkActivity : Activity(), CoroutineScope by MainScope() {
 
     // ---------------------------------------------------------------- hidden settings
 
-    /** Holding the top bar for 3 s asks for the PIN, then opens the old setup screen. */
+    /** Holding the top bar for 3 s asks for the PIN, then opens the settings screen. */
     private fun hiddenSettings(v: View) {
         val open = Runnable { askPin() }
         v.setOnTouchListener { _, e ->
