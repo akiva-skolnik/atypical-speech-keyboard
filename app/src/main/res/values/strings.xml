@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- app_name comes from APP_NAME in .env (app/build.gradle.kts). -->
+    <string name="ime_name">מקלדת קולית</string>
+    <string name="a11y_desc">מוסיף תמלול אחרי הודעות קוליות שנשלחות מהטלפון הזה בוואטסאפ.</string>
+    <string name="a11y_name">תמלול הודעות קוליות בוואטסאפ</string>
+</resources>

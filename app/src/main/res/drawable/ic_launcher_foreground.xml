@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon: a smiling speech bubble ("she talks, people understand"). Safe zone = the middle 66 of 108. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- soft shadow -->
+    <path android:fillColor="#33000000"
+        android:pathData="M41,32 H69 A12,12 0 0 1 81,44 V60 A12,12 0 0 1 69,72 H53 L39,85 L42,72 H41 A12,12 0 0 1 29,60 V44 A12,12 0 0 1 41,32 Z" />
+    <!-- bubble -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M40,30 H68 A12,12 0 0 1 80,42 V58 A12,12 0 0 1 68,70 H52 L38,83 L41,70 H40 A12,12 0 0 1 28,58 V42 A12,12 0 0 1 40,30 Z" />
+    <!-- eyes -->
+    <path android:fillColor="#5B3CC4" android:pathData="M41,46.5 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+    <path android:fillColor="#5B3CC4" android:pathData="M59,46.5 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 Z" />
+    <!-- smile -->
+    <path android:strokeColor="#5B3CC4" android:strokeWidth="4" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M43,56 Q54,66 65,56" />
+    <!-- cheeks -->
+    <path android:fillColor="#FF9EB5" android:pathData="M36,55 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z" />
+    <path android:fillColor="#FF9EB5" android:pathData="M66,55 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 Z" />
+</vector>
